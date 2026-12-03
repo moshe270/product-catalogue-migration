@@ -1,0 +1,16 @@
+{
+  "project": "Shopify to WooCommerce Catalogue Migration",
+  "mode": "offline-demo",
+  "source_file": "/mnt/data/catalogue-migration-showcase/source/shopify_export/products.csv",
+  "products_migrated": 12,
+  "variants_migrated": 126,
+  "images_copied": 12,
+  "source_rows_read": 126,
+  "destination_rows_created": 138,
+  "errors_count": 0,
+  "duplicate_skus": [],
+  "errors": [],
+  "duration_seconds": 0.003,
+  "completed_at_utc": "2026-12-03T14:32:42Z",
+  "notice": "Synthetic showcase dataset. No real Shopify or WooCommerce store was accessed."
+}

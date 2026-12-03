@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue Migration | Shopify to WooCommerce</title>
+<style>
+:root{--ink:#172b3a;--muted:#657786;--line:#e4eaf0;--bg:#f5f8fb;--blue:#176b87;--green:#19765b;--gold:#9a6810}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:34px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:18px}.pill{background:#fff3d8;color:#805400;border:1px solid #efd89f;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.04em}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-.05em;margin:45px 0 14px;max-width:850px}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 28px}
+.notice{background:#fff8e9;border:1px solid #f0d9a8;border-radius:12px;padding:15px 17px;color:#694d17;margin:24px 0 28px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 32px}.btn{display:inline-block;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:750;background:var(--blue);color:white}.btn.alt{background:#e7eef3;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0 34px}.metric,.panel,.product{background:white;border:1px solid var(--line);border-radius:14px}
+.metric{padding:19px}.num{font-size:34px;font-weight:850;letter-spacing:-.04em}.label{font-size:13px;color:var(--muted);font-weight:650}
+.panel{padding:22px;margin:20px 0}.panel h2{font-size:20px;margin:0 0 12px;letter-spacing:-.02em}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}.step{padding:16px;border-radius:11px;background:#f4f8fa;border:1px solid var(--line)}.step b{display:block;margin-bottom:4px}.arrow{font-size:23px;color:#8aa0af}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{overflow:hidden}.product img{width:100%;aspect-ratio:1.4;object-fit:cover;display:block;background:#edf2f5}.product div{padding:12px 14px}.product b{display:block}.product small{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+footer{color:var(--muted);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding:24px 15px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">CATALOGUE MIGRATION LAB</div><div class="pill">OFFLINE DEMO · SYNTHETIC DATA</div></div>
+<h1>Move product catalogues without repetitive manual copying.</h1>
+<p class="lead">A Python migration utility transforms a Shopify-style product export into a WooCommerce-compatible import file — carrying product details, variants, SKUs, prices, inventory and image assets.</p>
+<div class="notice"><b>Showcase data notice:</b> This is a fictional demonstration dataset. No real Shopify or WooCommerce store was accessed, and no APIs were used.</div>
+<div class="actions">
+<a class="btn" href="downloads/woocommerce_products.csv" download>Download WooCommerce CSV</a>
+<a class="btn alt" href="downloads/migration_report.xlsx" download>Download Excel report</a>
+<a class="btn alt" href="downloads/sample_shopify_export.csv" download>Download source CSV</a>
+</div>
+<section class="metrics">
+<div class="metric"><div class="num">12</div><div class="label">Products migrated</div></div>
+<div class="metric"><div class="num">126</div><div class="label">Variants preserved</div></div>
+<div class="metric"><div class="num">12</div><div class="label">Product images copied</div></div>
+<div class="metric"><div class="num">0</div><div class="label">Validation errors</div></div>
+</section>
+<section class="panel"><h2>Sample execution</h2><p style="color:var(--muted);margin:0">The included local run processed 12 products, 126 variants and 12 images in <b>0.003 seconds</b> in the build environment. Actual runtime depends on your computer and catalogue size.</p></section>
+<section class="panel"><h2>Migration workflow</h2><div class="flow">
+<div class="step"><b>01 · Source</b>Shopify-style CSV export + local image assets</div><div class="arrow">→</div>
+<div class="step"><b>02 · Python engine</b>Validate, group variants, map fields and copy images</div><div class="arrow">→</div>
+<div class="step"><b>03 · Destination</b>WooCommerce-compatible import CSV + report</div>
+</div></section>
+<section class="panel"><h2>What the migration preserves</h2>
+<table><thead><tr><th>Data field</th><th>Migration behavior</th></tr></thead><tbody>
+<tr><td>Product identity</td><td>Groups variant rows by product handle; creates variable parent products</td></tr>
+<tr><td>Variants</td><td>Creates individual variation rows with option attributes</td></tr>
+<tr><td>SKUs and prices</td><td>Preserves variant SKU and regular price</td></tr>
+<tr><td>Inventory</td><td>Maps stock quantity and in-stock status</td></tr>
+<tr><td>Images</td><td>Copies local product images into destination media folder</td></tr>
+<tr><td>Descriptions and taxonomy</td><td>Maps descriptions, categories and tags</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>Sample catalogue</h2><div class="grid">
+<div class="product"><img src="assets/everyday-canvas-tote.png"><div><b>Everyday Canvas Tote</b><small>Bags · Multiple color and size variants</small></div></div>
+<div class="product"><img src="assets/studio-oversized-hoodie.png"><div><b>Studio Oversized Hoodie</b><small>Clothing · Size and color variations</small></div></div>
+<div class="product"><img src="assets/minimal-ceramic-mug.png"><div><b>Minimal Ceramic Mug</b><small>Home · Variant attributes retained</small></div></div>
+</div></section>
+<section class="panel"><h2>Run it locally</h2>
+<pre style="background:#142a3a;color:#eaf2f7;padding:17px;border-radius:10px;overflow:auto">python src/migrate.py
+python -m unittest discover -s tests -v</pre>
+<p style="color:var(--muted);margin-bottom:0">The script uses Python's standard library only. For a real WooCommerce import, first upload the copied image files into the Media Library; the CSV references those images by filename. Run it locally to generate a fresh report with your machine's measured execution time.</p>
+</section>
+<footer>Portfolio demonstration · Shopify-style CSV → WooCommerce-compatible CSV · Python · No APIs · Synthetic catalogue</footer>
+</main></body></html>
